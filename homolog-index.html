@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[HOMOLOG] Distribuição DDF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mut:light-dark(#5b6470,#9aa4b2);--line:light-dark(#e3e6ea,#262c35);--card:light-dark(#f6f7f9,#161b22);--e1:#e6261f;--e2:#0a5cff;--e3:#ffb400;--e4:#00a05a;--e5:#e0428f;--e6:#00a3a3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,44px)}h2{font-size:24px;margin-bottom:14px}h3{font-size:17px}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+header{border-bottom:6px solid var(--e3)}
+.top-bar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.auth-box{display:flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}
+.auth-box input{margin:0;min-height:38px;padding:6px 10px;font-size:14px;width:190px}
+.env-tag{display:inline-block;background:var(--e3);color:#111;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;vertical-align:middle;margin-left:8px;letter-spacing:.04em}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+nav a{padding:10px 16px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;border:2px solid var(--line);min-height:44px;display:inline-flex;align-items:center}
+nav a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sub{color:var(--mut);margin:.4em 0 0}
+.metro{display:flex;align-items:center;margin:22px 0 4px;overflow-x:auto;padding-bottom:6px}
+.stop{display:flex;flex-direction:column;align-items:center;flex:none;font-size:13px;font-weight:600;text-align:center;width:104px}
+.stop i{width:22px;height:22px;border-radius:50%;border:5px solid var(--ink);background:var(--bg);margin-bottom:6px}
+.seg{height:8px;background:var(--ink);flex:1 0 24px;margin-top:-26px}
+.view{display:none}.view.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:26px}
+.kpi{background:var(--card);border-radius:14px;padding:16px}.kpi b{display:block;font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1}.kpi span{color:var(--mut);font-size:14px}
+.lines{display:grid;gap:14px}
+.ln{display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:14px;align-items:center}
+.ln .nm{font-weight:800}.ln .nm small{display:block;font-weight:500;color:var(--mut);font-size:13px}
+.track{height:26px;background:var(--card);border-radius:13px;overflow:hidden;display:flex}
+.track div{height:100%}
+.ln .num{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;color:var(--mut)}.ln .num b{color:var(--ink);font-size:18px}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:12px}
+input,select,textarea{display:block;width:100%;margin-top:5px;font:16px Figtree,system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+textarea{min-height:90px}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--e2);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 14px}
+.cls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 14px}
+.cls label{margin:0;border:2px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;font-weight:500;font-size:13px}
+.cls label b{display:block;font-size:16px}.cls input{display:none}
+.cls label:has(input:checked){border-color:var(--ink);background:var(--card)}
+.chk{display:flex;gap:10px;align-items:center}.chk input{width:22px;min-height:22px;margin:0}
+button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}.pz{min-height:38px;padding:6px 14px;font-size:14px}button.del{background:transparent;color:var(--e1);border-color:var(--e1)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.sug{position:sticky;top:16px;border-radius:18px;padding:22px;color:#fff;background:var(--mut);transition:background .3s}
+.sug small{opacity:.9;font-weight:600}.sug .big{font-size:clamp(36px,6vw,56px);font-weight:800;line-height:1;margin:6px 0 10px}
+.sug p{margin:0 0 12px}.dist{list-style:none;padding:0;margin:0 0 12px;font-size:14px}.dist li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid rgb(255 255 255/.35)}.dist li.best{font-weight:800}.alert{background:rgb(0 0 0/.22);border-radius:10px;padding:10px}.alert button{margin-top:8px;min-height:36px;padding:6px 14px;background:#fff;color:#111;border-color:#fff}.sug .note{font-size:13px;opacity:.9}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;color:#fff;font-weight:700;font-size:13px;white-space:nowrap}
+.e3c{color:#111!important}
+.filters{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:10px;margin-bottom:12px}
+.filters input,.filters select{margin:0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 6px}
+td{border-bottom:1px solid var(--line);padding:9px 6px;vertical-align:top}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
+.urg{color:var(--e1);font-weight:800}
+.muted{color:var(--mut);font-size:14px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;display:none;z-index:9;max-width:90vw}
+.dlg{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;z-index:8;overflow:auto}
+.dlg.on{display:flex}.dlg>div{background:var(--bg);border-radius:18px;padding:22px;width:min(640px,100%)}
+.hist{font-size:14px;color:var(--mut);margin:0;padding-left:18px}
+.team{border-left:10px solid;padding:14px 16px;background:var(--card);border-radius:0 14px 14px 0;margin-bottom:14px}
+.banner{background:var(--e3);color:#111;padding:12px 16px;border-radius:12px;font-weight:600;margin-bottom:16px;display:none}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}.sug{position:static}.filters{grid-template-columns:1fr 1fr}.ln{grid-template-columns:96px minmax(0,1fr) 78px}}
+@mediamax-width:600px.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.cls{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="top-bar">
+    <div>
+      <h1>Distribuição de procedimentos — DDF <span class="env-tag">HOMOLOGAÇÃO</span></h1>
+      <p class="sub">Plano de Reestruturação · itens 5.2, 7 e 8.1 · a decisão final é do Titular ou do Adjunto</p>
+    </div>
+    <div>
+      <form id="loginForm" class="auth-box">
+        <input type="email" id="loginEmail" placeholder="E-mail institucional" required>
+        <input type="password" id="loginPass" placeholder="Senha" required>
+        <button type="submit" class="pz">Entrar</button>
+        <button type="button" class="ghost pz" id="btnReset" title="Enviar link para criar ou redefinir senha">Esqueci a senha</button>
+      </form>
+      <div id="loggedBox" class="auth-box" style="display:none">
+        <span class="muted" id="userEmail"></span>
+        <button type="button" class="ghost pz" id="btnLogout">Sair</button>
+      </div>
+    </div>
+  </div>
+  <div class="metro" aria-label="Fluxo geral de nova demanda">
+    <div class="stop"><i></i>Entrada</div><div class="seg"></div>
+    <div class="stop"><i></i>STRR · triagem</div><div class="seg"></div>
+    <div class="stop"><i></i>Validação Titular/Adjunto</div><div class="seg"></div>
+    <div class="stop"><i></i>Classe A / B / C</div><div class="seg"></div>
+    <div class="stop"><i style="border-color:var(--e1)"></i>Equipe</div>
+  </div>
+  <nav id="nav">
+    <a href="#painel">Painel</a><a href="#distribuir">Distribuir</a><a href="#acervo">Acervo</a><a href="#equipes">Equipes</a><a href="#importar">Importar</a>
+  </nav>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <div class="banner" id="banner"></div>
+
+  <section class="view" id="v-painel">
+    <div class="kpis" id="kpis"></div>
+    <h2>Prazos em atraso e a vencer</h2>
+    <div id="przList" style="margin-bottom:30px"></div>
+    <h2>Aguardando retorno do Judiciário</h2>
+    <div id="judList" style="margin-bottom:30px"></div>
+    <h2>Carga das equipes</h2>
+    <p class="muted" style="margin-top:-8px">Pontos: A = 1, B = 2, C = 3, PSRA = 1. A carga proporcional divide os pontos pela capacidade de cada equipe.</p>
+    <div class="lines" id="lines"></div>
+    <div class="leg"><span><i style="background:var(--ink);opacity:.35"></i>Classe A</span><span><i style="background:var(--ink);opacity:.65"></i>Classe B</span><span><i style="background:var(--ink)"></i>Classe C</span><span><i style="background:repeating-linear-gradient(45deg,var(--ink) 0 3px,transparent 3px 6px)"></i>PSRA</span></div>
+    <h2 style="margin-top:34px">Perfil das carteiras</h2>
+    <p class="muted" style="margin-top:-8px">Procedimentos ativos por classe e por grupo do PSRA. O sistema distribui para equilibrar cada coluna entre as equipes.</p>
+    <div class="scroll"><table class="stack" id="mixTab"></table></div>
+    <h2 style="margin-top:34px">Metas do período</h2>
+    <p class="muted" style="margin-top:-8px" id="metaTxt"></p>
+    <div class="lines" id="metas"></div>
+    <h2 style="margin-top:34px">Urgentes em andamento</h2>
+    <div id="urgList"></div>
+  </section>
+
+  <section class="view" id="v-distribuir">
+    <div class="grid2">
+      <form id="fNovo" autocomplete="off">
+        <h2>Novo procedimento</h2>
+        <div class="row">
+          <label>Número (IP, VPI, NUP)*<input id="nNum" required placeholder="ex.: 304-1234/2026"></label>
+          <label>Tipo<select id="nTipo"><option>IP</option><option>VPI</option><option>Expediente / NUP</option><option>Notícia-crime</option><option>BO Interno</option><option>BO Externo</option><option>Requisição Judicial</option></select></label>
+          <label>Entrada<input id="nEnt" type="date"></label>
+        </div>
+        <div class="row">
+          <label>Prazo final<input id="nPrz" type="date"></label>
+          <div style="margin-bottom:12px"><span style="font-weight:600;font-size:14px">Contar da entrada</span><div class="bar" style="margin:5px 0 0">
+            <button type="button" class="ghost pz" data-d="10">+10 dias</button><button type="button" class="ghost pz" data-d="30">+30 dias</button><button type="button" class="ghost pz" data-d="60">+60</button><button type="button" class="ghost pz" data-d="90">+90</button><button type="button" class="ghost pz" data-d="120">+120</button></div></div>
+        </div>
+        <div class="row">
+          <label>Natureza<input id="nNat" list="nats" placeholder="ex.: estelionato"></label>
+          <label>Prejuízo estimado (R$)<input id="nVal" inputmode="decimal" placeholder="0,00"></label>
+        </div>
+        <datalist id="nats"><option>Estelionato (art. 171 CP)</option><option>Fraude eletrônica (art. 171, §2º-A)</option><option>Furto mediante fraude</option><option>Apropriação indébita</option><option>Falsificação documental</option><option>Falsidade ideológica</option><option>Uso de documento falso</option><option>Crime contra a economia popular</option><option>Crime contra o sistema financeiro</option><option>Invasão de dispositivo (art. 154-A)</option></datalist>
+        <span style="font-weight:600;font-size:14px">Classificação (itens 5.6 e 7.1)</span>
+        <div class="cls">
+          <label><input type="radio" name="cls" value="A" checked><b>A · Ordinária</b>Fato isolado, baixa ou média complexidade</label>
+          <label><input type="radio" name="cls" value="B"><b>B · Qualificada</b>Prejuízo relevante, vários investigados, sigilo, interestadual</label>
+          <label><input type="radio" name="cls" value="C"><b>C · Estruturante</b>Várias vítimas, serialidade, organização, infraestrutura comum</label>
+          <label><input type="radio" name="cls" value="PSRA"><b>PSRA · Saneamento</b>Acervo antigo a sanear, grupos A a E</label>
+        </div>
+        <div class="row"><label class="chk" style="margin-top:6px"><input type="checkbox" id="nJud">Já remetido com prazo solicitado ao Judiciário, aguardando retorno</label><label id="lJud" style="display:none">Data da remessa<input id="nJudD" type="date"></label></div>
+        <label class="chk"><input type="checkbox" id="nUrg">Urgente: fraude recente, preservação de dados ou possível bloqueio</label>
+        <div class="row">
+          <label id="lGrp">Grupo PSRA<select id="nGrp"><option value="">—</option><option value="A">A · em condições de conclusão</option><option value="B">B · diligências pendentes</option><option value="C">C · antigo, baixa viabilidade</option><option value="D">D · relevante ainda ativo</option><option value="E">E · conexo/duplicado</option></select></label>
+        </div>
+        <div class="row">
+          <label>Fenômeno / série<input id="nFen" list="fens" placeholder="ex.: golpe do falso advogado"></label>
+          <label>Conexo ao procedimento nº<input id="nCon" list="nums" placeholder="número já cadastrado"></label>
+        </div>
+        <datalist id="fens"></datalist><datalist id="nums"></datalist>
+        <label>Observações<textarea id="nObs"></textarea></label>
+        <label>Equipe definida<select id="nEq"></select></label>
+        <div class="bar"><button type="submit" id="bSalvar">Registrar distribuição</button><button type="button" class="ghost" id="bLimpar">Limpar</button></div>
+        <p class="muted" id="dupMsg"></p>
+      </form>
+      <aside class="sug" id="sug" aria-live="polite">
+        <small>Sugestão do sistema</small>
+        <div class="big" id="sEq">—</div>
+        <p id="sMot">Preencha o número e a classe.</p>
+        <div id="sDist"></div>
+        <p id="sAlert"></p>
+        <p class="note">Conexo a procedimento já cadastrado vai sempre para a mesma equipe. Nos demais casos, a classificação define as equipes possíveis e o sistema escolhe a de menor carga desse perfil. Fenômeno aparece como alerta (item 7).</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="view" id="v-acervo">
+    <h2>Acervo distribuído</h2>
+    <div class="filters">
+      <input id="fBusca" type="search" placeholder="Buscar número, natureza, fenômeno…">
+      <select id="fEq"></select>
+      <select id="fCls"><option value="">Todas as classes</option><option>A</option><option>B</option><option>C</option><option>PSRA</option></select>
+      <select id="fSt"></select>
+      <select id="fPz"><option value="">Qualquer prazo</option><option value="atraso">Em atraso</option><option value="vence">Vence em até 7 dias</option><option value="judic">Aguardando Judiciário</option><option value="sem">Sem prazo</option></select>
+    </div>
+    <div class="bar"><span class="muted" id="cont"></span><button id="bXls" type="button">Baixar planilha por equipe (Excel)</button><button class="ghost" id="bCsv" type="button">Copiar lista (CSV)</button></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Número</th><th>Tipo</th><th>Classe</th><th>Equipe</th><th>Status</th><th>Natureza</th><th>Entrada</th><th>Prazo final</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="bar"><button class="ghost" id="bMais" type="button">Mostrar mais</button></div>
+  </section>
+
+  <section class="view" id="v-equipes">
+    <h2>Equipes e regras de distribuição</h2>
+    <p class="muted" style="margin-top:-8px">Marque quais classificações cada equipe recebe. Capacidade 1 = carteira cheia; a carga é dividida por ela no equilíbrio. Só editores alteram este quadro.</p>
+    <div class="team" style="border-color:var(--ink)"><h3>Meta de conclusão (PSRA)</h3><p class="muted" style="margin:.2em 0 10px">Vale para cada equipe que recebe PSRA. Sem datas, o período é o mês atual.</p>
+      <div class="row"><label>Concluir (procedimentos)<input id="mQtd" type="number" min="1"></label><label>Mínimo do acervo PSRA (%)<input id="mPct" type="number" min="0" max="100"></label><label>Início do período<input id="mIni" type="date"></label><label>Fim do período<input id="mFim" type="date"></label></div></div>
+    <div id="teams"></div>
+    <div class="bar"><button id="bTeams" type="button">Salvar equipes</button></div>
+  </section>
+
+  <section class="view" id="v-importar">
+    <h2>Importar acervo</h2>
+    <p class="muted" style="margin-top:-8px">Cole linhas copiadas do Excel, uma por procedimento, nesta ordem de colunas: <b>Número · Tipo · Equipe (1–6) · Classe (A, B, C ou PSRA) · Natureza · Grupo PSRA · Prazo final (dd/mm/aaaa)</b>. Só o número é obrigatório. Sem equipe, o sistema aplica a sugestão. Números já cadastrados são ignorados.</p>
+    <label>Linhas<textarea id="iTxt" style="min-height:200px" placeholder="304-0001/2025	IP	3	A	Estelionato	B"></textarea></label>
+    <div class="bar"><button id="bPrev" type="button" class="ghost">Conferir</button><button id="bImp" type="button" disabled>Importar</button><span class="muted" id="iMsg"></span></div>
+    <div class="scroll"><table class="stack" id="iTab"></table></div>
+  </section>
+</div></main>
+
+<div class="dlg" id="dlg"><div>
+  <h2 id="dTit"></h2><p class="muted" id="dSub"></p>
+  <div class="row">
+    <label>Status<select id="dSt"></select></label>
+    <label>Equipe<select id="dEq"></select></label>
+    <label>Classe<select id="dCls"><option>A</option><option>B</option><option>C</option><option>PSRA</option></select></label>
+    <label>Grupo PSRA<select id="dGrp"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></label>
+  </div>
+  <div class="row">
+    <label>Tipo<select id="dTipo"><option>IP</option><option>VPI</option><option>Expediente / NUP</option><option>Notícia-crime</option><option>BO Interno</option><option>BO Externo</option><option>Requisição Judicial</option></select></label>
+    <label>Entrada<input id="dEnt" type="date"></label>
+    <label>Prazo final<input id="dPrz" type="date"></label>
+  </div>
+  <div class="row">
+    <label>Natureza<input id="dNat" list="nats"></label>
+    <label>Prejuízo estimado (R$)<input id="dVal" inputmode="decimal"></label>
+  </div>
+  <div class="row">
+    <label>Fenômeno / série<input id="dFen" list="fens"></label>
+    <label>Conexo ao procedimento nº<input id="dCon" list="nums" placeholder="número já cadastrado"></label>
+  </div>
+  <div id="dSug"></div>
+  <label class="chk"><input type="checkbox" id="dUrg">Urgente</label>
+  <label>Motivo da redistribuição (se mudar a equipe)<input id="dMot"></label>
+  <label>Observações<textarea id="dObs"></textarea></label>
+  <div class="bar"><button type="button" class="ghost" id="dBConc">Registrar conclusão</button><button type="button" class="ghost" id="dBConv">Converter em IP</button><button type="button" class="ghost" id="dBCota">Retorno com cota do MP</button><button type="button" class="ghost" id="dBJud">Solicitar prazo ao Judiciário</button><button type="button" class="ghost" id="dBRet">Registrar retorno do Judiciário</button></div>
+  <div class="team" id="pJud" style="display:none;border-color:var(--e2)"><h3>Solicitação de prazo ao Judiciário</h3>
+    <p class="muted" style="margin:.2em 0 10px">O IP fica "aguardando retorno" e sai do alerta de atraso até o Judiciário devolver.</p>
+    <div class="row"><label>Data da remessa<input id="jData" type="date"></label><label>Prazo solicitado (dias)<input id="jDias" type="number" min="1" placeholder="ex.: 90"></label></div>
+    <label>Observação (ofício, processo)<input id="jObs"></label>
+    <div class="bar"><button type="button" id="jOk">Confirmar solicitação</button><button type="button" class="ghost" id="jNo">Cancelar</button></div></div>
+  <div class="team" id="pRet" style="display:none;border-color:var(--e4)"><h3>Retorno do Judiciário</h3>
+    <div class="row"><label>Data do retorno<input id="tData" type="date"></label><label>Decisão<select id="tRes"><option>Deferido</option><option>Deferido parcialmente</option><option>Indeferido</option></select></label><label>Novo prazo final<input id="tPrz" type="date"></label></div>
+    <div class="bar"><button type="button" id="tOk">Confirmar retorno</button><button type="button" class="ghost" id="tNo">Cancelar</button></div></div>
+  <div class="team" id="pCota" style="display:none;border-color:var(--e3)"><h3>Retorno com cota ministerial</h3>
+    <p class="muted" style="margin:.2em 0 10px">O IP volta a ficar em andamento, com prazo próprio para cumprir a cota. O relatório anterior continua contando na meta.</p>
+    <div class="row"><label>Data do retorno<input id="qData" type="date"></label><label>Prazo para cumprimento<input id="qPrz" type="date"></label></div>
+    <label>Diligências requisitadas na cota<textarea id="qDesc" placeholder="ex.: oitiva da vítima, juntada de extratos"></textarea></label>
+    <div class="bar"><button type="button" id="qOk">Confirmar retorno</button><button type="button" class="ghost" id="qNo">Cancelar</button></div></div>
+  <div class="team" id="pConc" style="display:none;border-color:var(--e4)"><h3>Conclusão</h3>
+    <div class="row"><label>Forma<select id="cForma"></select></label><label>Data da conclusão<input id="cData" type="date"></label></div>
+    <div class="bar"><button type="button" id="cOk">Confirmar conclusão</button><button type="button" class="ghost" id="cNo">Cancelar</button></div></div>
+  <div class="team" id="pConv" style="display:none;border-color:var(--e2)"><h3>Conversão em inquérito</h3>
+    <p class="muted" style="margin:.2em 0 10px">Cria o IP na mesma equipe, com a mesma classificação, e encerra este procedimento como "Convertido em IP". A conversão não conta como conclusão na meta.</p>
+    <div class="row"><label>Número do IP*<input id="vNum"></label><label>Data da instauração<input id="vData" type="date"></label><label>Prazo do IP<input id="vPrz" type="date"></label></div>
+    <div class="bar"><button type="button" id="vOk">Confirmar conversão</button><button type="button" class="ghost" id="vNo">Cancelar</button></div></div>
+  <div id="dCotas"></div>
+  <h3>Histórico</h3><ul class="hist" id="dHist"></ul>
+  <div class="bar"><button id="dSave" type="button">Salvar</button><button id="dMov" type="button" class="ghost">Registrar movimentação hoje</button><button id="dClose" type="button" class="ghost">Fechar</button><button id="dDel" type="button" class="del">Excluir</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<!-- SDKs oficiais do Firebase (versão compat) -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COR=['','var(--e1)','var(--e2)','var(--e3)','var(--e4)','var(--e5)','var(--e6)'];const EQ=[1,2,3,4,5,6];
+const BASE=[null,
+ {chefia:'Titular',perfil:'Estruturantes (C) e qualificadas (B)',peso:0.5,cls:['B','C']},
+ {chefia:'Adjunta',perfil:'IPs novos, BOs, notícias-crime, VPIs e requisições',peso:1,cls:['A','B','PSRA-D']},
+ {chefia:'Equipe 3',perfil:'PSRA grupos A, B, C e E',peso:1,cls:['PSRA-A','PSRA-B','PSRA-C','PSRA-E']},
+ {chefia:'Delegado',perfil:'IPs novos, BOs, notícias-crime, VPIs e requisições',peso:1,cls:['A','B','PSRA-D']},
+ {chefia:'Delegado',perfil:'IPs novos, BOs, notícias-crime, VPIs e requisições',peso:1,cls:['A','B','PSRA-D']},
+ {chefia:'Equipe 3',perfil:'PSRA grupos A, B, C e E',peso:1,cls:['PSRA-A','PSRA-B','PSRA-C','PSRA-E']}];
+const CATS=['A','B','C','PSRA-A','PSRA-B','PSRA-C','PSRA-D','PSRA-E'];
+const CLS=['A','B','C','PSRA'];const GR=['A','B','C','D','E'];const GRN={A:'em condições de conclusão',B:'diligências pendentes',C:'antigo, baixa viabilidade',D:'relevante ainda ativo',E:'conexo/duplicado'};
+const cat=p=>p.classe==='PSRA'?'PSRA-'+(p.grupo||'?'):p.classe;const catN=k=>k.startsWith('PSRA-')?(k==='PSRA-?'?'PSRA sem grupo':'PSRA grupo '+k.slice(5)):'Classe '+k;const CLN={A:'A · Ordinária',B:'B · Qualificada',C:'C · Estruturante',PSRA:'PSRA · Saneamento'};
+const ST=['Em andamento','Aguardando diligências','Com SEINT','Concluso','Prazo solicitado ao Judiciário','Retornou com cota','Relatado / remetido','Arquivado / baixado','Convertido em IP'];
+const FECH=new Set(['Relatado / remetido','Arquivado / baixado','Convertido em IP']);const CONCL=new Set(['Relatado / remetido','Arquivado / baixado']);
+const FORMAS=['Relatado com indiciamento','Relatado sem indiciamento','Relatório com sugestão de arquivamento','Remetido a outra unidade (declínio)','Arquivado / baixado'];
+const PTS={A:1,B:2,C:3,PSRA:1};
+let db=null,auth=null,me=null,procs=[],cfg={},lim=200,cur=null,canW=false,imp=[];
+const hoje=()=>new Date().toISOString().slice(0,10);
+const key=n=>String(n).trim().toUpperCase().replace(/\s+/g,'').replace(/\//g,'~').replace(/[^A-Z0-9_\-.~:@+]/g,'_').slice(0,180);
+const team=n=>{const t=Object.assign({},BASE[n],(cfg.t||{})[n]||{});if(!Array.isArray(t.cls))t.cls=BASE[n].cls;if(t.cls.includes('PSRA'))t.cls=t.cls.filter(c=>c!=='PSRA').concat(['PSRA-A','PSRA-B','PSRA-C','PSRA-D','PSRA-E']);return t};
+const nomeG=n=>team(n).delegado||('Gabinete '+n);
+const chip=n=>n?`<span class="chip ${n==3?'e3c':''}" style="background:${COR[n]}">${n} · ${esc(nomeG(n))}</span>`:'—';
+const fmtD=d=>d?d.split('-').reverse().join('/'):'';
+const ativo=p=>!FECH.has(p.status);
+const addD=(d,n)=>{const x=new Date((d||hoje())+'T12:00:00');x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+const dias=d=>Math.round((new Date(d+'T12:00:00')-new Date(hoje()+'T12:00:00'))/864e5);
+const relTxt=p=>p.concl&&/^Relat/.test(p.conclForma||'Relat')?`Relatado em ${fmtD(p.concl)}`+((p.nRel||1)>1?` · ${p.nRel} relatórios`:''):'';
+const JUD='Prazo solicitado ao Judiciário';const ultDil=p=>Array.isArray(p.dil)&&p.dil.length?p.dil[p.dil.length-1]:null;
+const pzSt=p=>{if(ativo(p)&&p.status===JUD)return'judic';if(!p.prazo||!ativo(p))return'';const n=dias(p.prazo);return n<0?'atraso':n<=7?'vence':'ok'};
+const pzTxt=p=>{if(ativo(p)&&p.status===JUD){const d=ultDil(p);return d?`<b style="color:#0a5cff">Aguardando Judiciário desde ${fmtD(d.data)} (${-dias(d.data)} dias)</b>`:'<b style="color:#0a5cff">Aguardando Judiciário</b>'}if(!p.prazo)return'—';const n=dias(p.prazo),d=fmtD(p.prazo);if(!ativo(p))return d;return n<0?`<span class="urg">${d} · ${-n} dia(s) em atraso</span>`:n===0?`<span class="urg">${d} · vence hoje</span>`:n<=7?`<b style="color:#b07800">${d} · ${n} dia(s)</b>`:`${d} · ${n} dias`};
+const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3200)};
+const banner=m=>{const b=$('banner');b.textContent=m||'';b.style.display=m?'block':'none'};
+
+function carga(){const c={};for(const n of EQ)c[n]={A:0,B:0,C:0,PSRA:0,pts:0,qt:0,k:{}};
+ for(const p of procs)if(ativo(p)&&c[p.equipe]){c[p.equipe][p.classe]=(c[p.equipe][p.classe]||0)+1;c[p.equipe].k[cat(p)]=(c[p.equipe].k[cat(p)]||0)+1;c[p.equipe].pts+=PTS[p.classe]||1;c[p.equipe].qt++}return c}
+
+function sugerir(f,extra){
+ const c=carga();if(extra)for(const [e,cl,k] of extra){c[e].pts+=PTS[cl]||1;c[e].qt++;c[e].k[k]=(c[e].k[k]||0)+1}
+ const cl=CLS.includes(f.classe)?f.classe:'A';const k=cat({classe:cl,grupo:f.grupo});let el=EQ.filter(n=>cl==='PSRA'?(f.grupo?team(n).cls.includes('PSRA-'+f.grupo):team(n).cls.some(x=>x.startsWith('PSRA'))):team(n).cls.includes(cl));const semRegra=!el.length;if(semRegra)el=EQ.slice();
+ const pe=n=>team(n).peso||1,cw=n=>{const z=team(n).reduz;if(!z)return pe(n);if(Array.isArray(z))return z.includes(k)?0.5:1;return z[k]||1},mix=n=>(c[n].k[k]||0)/cw(n),prop=n=>c[n].pts/pe(n);
+ el.sort((a,b)=>mix(a)-mix(b)||prop(a)-prop(b)||c[a].qt-c[b].qt||a-b);
+ const e=el[0];const lista=el.map(n=>({n,cat:c[n].k[k]||0,pts:c[n].pts,qt:c[n].qt}));
+ let mot=el.length===1?`${CLN[cl]}: distribuição ao gabinete ${e} (${nomeG(e)}).`:`Entre os ${el.length} gabinetes que recebem ${catN(k)}, o gabinete ${e} (${nomeG(e)}) é o que tem menos desse perfil${(c[e].k[k]||0)===(c[el[1]].k[k]||0)?' (empate desfeito pela menor carga total)':''}.`;
+ if(semRegra)mot='Nenhuma equipe marcada para essa classificação; usando todas. Ajuste em Equipes.';
+ if(cl==='PSRA'&&!f.grupo)mot+=' Informe o grupo PSRA para equilibrar melhor.';
+ let alerta=null;
+ if(f.conexo){const p=procs.find(x=>x.id===key(f.conexo));
+  if(p&&c[p.equipe]){const ln=[{n:p.equipe,cat:c[p.equipe].k[k]||0,pts:c[p.equipe].pts,qt:c[p.equipe].qt}];return{eq:p.equipe,mot:`Conexo ao ${esc(p.numero)} (${esc(p.tipo||'')}), que está com a Equipe ${p.equipe}: vai para a mesma equipe, por conexão (item 7).`,lista:ln,alerta:null,k,conexo:true}}
+  alerta={eq:0,txt:`O procedimento ${f.conexo} ainda não está cadastrado no sistema. Confira o número; enquanto isso, vale a classificação.`}}
+ if(!alerta&&f.fen){const fz=f.fen.trim().toLowerCase();const cnt={};for(const p of procs)if(ativo(p)&&(p.fenomeno||'').trim().toLowerCase()===fz)cnt[p.equipe]=(cnt[p.equipe]||0)+1;
+  const best=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];if(best&&+best[0]!==e)alerta={eq:+best[0],txt:`O fenômeno "${f.fen}" já está concentrado na Equipe ${best[0]} (${best[1]} proc.).`}}
+ return{eq:e,mot,lista,alerta,k}}
+
+function form(){return{numero:$('nNum').value.trim(),tipo:$('nTipo').value,entrada:$('nEnt').value||hoje(),prazo:$('nPrz').value,natureza:$('nNat').value.trim(),prejuizo:$('nVal').value.trim(),
+ classe:document.querySelector('input[name=cls]:checked').value,urgente:$('nUrg').checked,origem:document.querySelector('input[name=cls]:checked').value==='PSRA'?'Acervo (PSRA)':'Nova demanda',grupo:$('nGrp').value,fen:$('nFen').value.trim(),conexo:$('nCon').value.trim(),obs:$('nObs').value.trim()}}
+let lastSug=null,eqTouched=false;
+function updSug(){const f=form();const s=$('sug');$('lJud').style.display=$('nJud').checked?'':'none';$('lGrp').style.display=f.classe==='PSRA'?'':'none';
+ const dup=f.numero&&procs.find(p=>p.id===key(f.numero));$('dupMsg').textContent=dup?`Atenção: ${dup.numero} já está cadastrado na Equipe ${dup.equipe} (${dup.status}).`:'';
+ lastSug=sugerir(f);const e=lastSug.eq;s.style.background=COR[e];s.style.color=e==3?'#111':'#fff';$('sEq').textContent=nomeG(e);
+ $('sMot').innerHTML=lastSug.mot+(f.urgente?' <b>Urgente:</b> submeter já ao Titular/Adjunto (fluxo 8.2).':'');
+ $('sDist').innerHTML='<ul class="dist">'+lastSug.lista.map(x=>`<li class="${x.n===e?'best':''}"><span>${x.n} · ${esc(nomeG(x.n))}</span><span>${x.cat} de ${esc(catN(lastSug.k))} · ${x.qt} no total</span></li>`).join('')+'</ul>';
+ $('sAlert').innerHTML=lastSug.alerta?`<div class="alert">${esc(lastSug.alerta.txt)}${lastSug.alerta.eq?`<br><button type="button" id="bAlt" data-eq="${lastSug.alerta.eq}">Usar Equipe ${lastSug.alerta.eq}</button>`:''}</div>`:'';
+ if(!eqTouched||lastSug.conexo)$('nEq').value=e}
+
+function opts(){const eo=EQ.map(n=>`<option value="${n}">${n} · ${esc(nomeG(n))} · ${esc(team(n).perfil)}</option>`).join('');
+ $('nEq').innerHTML=eo;$('dEq').innerHTML=eo;$('fEq').innerHTML='<option value="">Todas as equipes</option>'+eo;
+ $('fSt').innerHTML='<option value="">Em andamento (todos ativos)</option><option value="*">Todos, inclusive encerrados</option>'+ST.map(s=>`<option>${s}</option>`).join('');
+ $('dSt').innerHTML=ST.map(s=>`<option>${s}</option>`).join('')}
+
+function meta(){const m=cfg.meta||{},d=new Date(),y=d.getFullYear(),mo=String(d.getMonth()+1).padStart(2,'0');
+ const ult=new Date(y,d.getMonth()+1,0).getDate();return{qtd:+m.qtd||10,pct:m.pct===0?0:(+m.pct||50),ini:m.ini||`${y}-${mo}-01`,fim:m.fim||`${y}-${mo}-${ult}`}}
+function painel(){const c=carga(),at=procs.filter(ativo);const lim90=new Date(Date.now()-90*864e5).toISOString().slice(0,10);
+ const mes=hoje().slice(0,7);
+ const k=[[at.length,'procedimentos ativos'],[at.filter(p=>pzSt(p)==='atraso').length,'com prazo em atraso'],[at.filter(p=>pzSt(p)==='vence').length,'vencem em até 7 dias'],[at.filter(p=>p.status===JUD).length,'aguardando retorno do Judiciário'],[at.filter(p=>p.urgente).length,'urgentes'],[at.filter(p=>(p.mov||p.entrada||'')<lim90).length,'sem movimentação há mais de 90 dias'],[procs.filter(p=>(p.criado||'').slice(0,7)===mes).length,'distribuídos neste mês'],[procs.filter(p=>p.concl&&p.concl.slice(0,7)===mes).length,'concluídos neste mês'],[at.filter(p=>p.status==='Retornou com cota').length,'retornaram com cota do MP'],[procs.filter(p=>p.status==='Convertido em IP'&&(p.convData||'').slice(0,7)===mes).length,'convertidos em IP neste mês']];
+ $('kpis').innerHTML=k.map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+ const mx=Math.max(1,...EQ.map(n=>c[n].pts/(team(n).peso||1)));
+ $('lines').innerHTML=EQ.map(n=>{const t=team(n),x=c[n],w=v=>(v/(t.peso||1))/mx*100;
+  return`<div class="ln"><div class="nm">${n} · ${esc(nomeG(n))}<small>${esc(t.chefia)}</small></div><div class="track" title="${x.A} A · ${x.B} B · ${x.C} C · ${x.PSRA} PSRA"><div style="width:${w(x.A)}%;background:${COR[n]};opacity:.4"></div><div style="width:${w(x.B*2)}%;background:${COR[n]};opacity:.7"></div><div style="width:${w(x.C*3)}%;background:${COR[n]}"></div><div style="width:${w(x.PSRA)}%;background:repeating-linear-gradient(45deg,${COR[n]} 0 4px,transparent 4px 8px)"></div></div><div class="num"><b>${x.qt}</b> proc · ${x.pts} pts</div></div>`}).join('');
+ const ks=['A','B','C','PSRA-A','PSRA-B','PSRA-C','PSRA-D','PSRA-E','PSRA-?'].filter(k=>k!=='PSRA-?'||EQ.some(n=>c[n].k[k]));
+ $('mixTab').innerHTML=`<thead><tr><th>Equipe</th>${ks.map(k=>`<th style="text-align:right">${k.startsWith('PSRA-')?'PSRA '+k.slice(5):'Classe '+k}</th>`).join('')}<th style="text-align:right">Total</th></tr></thead><tbody>${EQ.map(n=>`<tr><td>${chip(n)}</td>${ks.map(k=>`<td style="text-align:right">${c[n].k[k]||0}</td>`).join('')}<td style="text-align:right"><b>${c[n].qt}</b></td></tr>`).join('')}</tbody>`;
+ const m=meta(),ini=m.ini,fim=m.fim;$('metaTxt').textContent=`De ${fmtD(ini)} a ${fmtD(fim)}: cada equipe conclui ${m.qtd} procedimentos, com pelo menos ${m.pct}% do acervo PSRA. Conta a primeira conclusão (relatório, remessa ou arquivamento) no período; novo relatório após cota do MP e conversão em IP não contam de novo.`;
+ $('metas').innerHTML=EQ.filter(n=>team(n).cls.some(x=>x.startsWith('PSRA'))).map(n=>{const cc=procs.filter(p=>p.equipe==n&&p.concl&&p.concl>=ini&&p.concl<=fim),tot=cc.length,ps=cc.filter(p=>p.classe==='PSRA').length,needPs=Math.ceil(m.qtd*m.pct/100),ok=tot>=m.qtd&&ps>=needPs;
+  return`<div class="ln"><div class="nm">${n} · ${esc(nomeG(n))}<small>${esc(team(n).chefia)}</small></div><div class="track"><div style="width:${Math.min(100,ps/m.qtd*100)}%;background:${COR[n]}"></div><div style="width:${Math.min(100-Math.min(100,ps/m.qtd*100),(tot-ps)/m.qtd*100)}%;background:${COR[n]};opacity:.4"></div></div><div class="num"><b>${tot}/${m.qtd}</b> · PSRA ${ps}/${needPs}${ok?' ✓':''}</div></div>`}).join('')+'<div class="leg"><span><i style="background:var(--ink)"></i>Concluídos do PSRA</span><span><i style="background:var(--ink);opacity:.4"></i>Outros concluídos</span></div>';
+ const pz=at.filter(p=>p.prazo&&dias(p.prazo)<=7).sort((a,b)=>a.prazo.localeCompare(b.prazo));
+ $('przList').innerHTML=pz.length?`<div class="scroll"><table class="stack"><thead><tr><th>Número</th><th>Tipo</th><th>Equipe</th><th>Prazo final</th><th>Status</th></tr></thead><tbody>${pz.slice(0,60).map(p=>`<tr data-id="${esc(p.id)}"><td><b>${esc(p.numero)}</b></td><td>${esc(p.tipo)}</td><td>${chip(p.equipe)}</td><td>${pzTxt(p)}</td><td>${esc(p.status)}</td></tr>`).join('')}</tbody></table></div>${pz.length>60?'<p class="muted">Mostrando 60. Veja todos no Acervo, filtro de prazo.</p>':''}`:'<p class="muted">Nenhum prazo vencido ou vencendo nos próximos 7 dias.</p>';
+ const jl=at.filter(p=>p.status===JUD).sort((a,b)=>((ultDil(a)||{}).data||'').localeCompare((ultDil(b)||{}).data||''));
+ $('judList').innerHTML=jl.length?`<div class="scroll"><table class="stack"><thead><tr><th>Número</th><th>Equipe</th><th>Remetido em</th><th>Dias aguardando</th><th>Prazo pedido</th><th>Obs.</th></tr></thead><tbody>${jl.map(p=>{const d=ultDil(p)||{};const n=d.data?-dias(d.data):'';return`<tr data-id="${esc(p.id)}"><td><b>${esc(p.numero)}</b></td><td>${chip(p.equipe)}</td><td>${fmtD(d.data)}</td><td>${n!==''&&n>30?'<span class="urg">'+n+'</span>':n}</td><td>${d.dias?esc(d.dias)+' dias':'—'}</td><td>${esc(d.obs||'')}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="muted">Nenhum IP aguardando retorno do Judiciário.</p>';
+ const u=at.filter(p=>p.urgente).sort((a,b)=>(a.entrada||'').localeCompare(b.entrada||''));
+ $('urgList').innerHTML=u.length?`<table class="stack"><thead><tr><th>Número</th><th>Equipe</th><th>Natureza</th><th>Entrada</th></tr></thead><tbody>${u.map(p=>`<tr data-id="${esc(p.id)}"><td class="urg">${esc(p.numero)}</td><td>${chip(p.equipe)}</td><td>${esc(p.natureza)}</td><td>${fmtD(p.entrada)}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">Nenhum urgente em andamento.</p>'}
+
+function filtrados(){const q=$('fBusca').value.trim().toLowerCase(),e=$('fEq').value,cl=$('fCls').value,st=$('fSt').value,pf=$('fPz').value;
+ return procs.filter(p=>(!e||p.equipe==e)&&(!cl||p.classe===cl)&&(st==='*'||(!st?ativo(p):p.status===st))&&(!pf||(pf==='sem'?!p.prazo:pzSt(p)===pf))&&(!q||[p.numero,p.natureza,p.fenomeno,p.obs].join(' ').toLowerCase().includes(q)))
+ .sort((a,b)=>{const r=s=>({atraso:0,vence:1}[pzSt(s)]??2);return r(a)-r(b)||(b.urgente-a.urgente)||(a.prazo||'9').localeCompare(b.prazo||'9')||(b.entrada||'').localeCompare(a.entrada||'')})}
+function acervo(){const f=filtrados();$('cont').textContent=`${f.length} procedimento(s)`;
+ $('tb').innerHTML=f.slice(0,lim).map(p=>`<tr data-id="${esc(p.id)}"><td class="${p.urgente?'urg':''}">${esc(p.numero)}</td><td>${esc(p.tipo)}</td><td>${esc(p.classe)}</td><td>${chip(p.equipe)}</td><td>${esc(p.status)}${p.convIP?' · IP '+esc(p.convIP):''}${relTxt(p)&&p.status!=='Relatado / remetido'?'<br><span class="muted">'+relTxt(p)+'</span>':p.status==='Relatado / remetido'?'<br><span class="muted">'+fmtD(p.ultRel||p.concl)+'</span>':''}${p.origemNum?'<br><span class="muted">de '+esc(p.origemTipo)+' '+esc(p.origemNum)+'</span>':''}</td><td>${esc(p.natureza)}</td><td>${fmtD(p.entrada)}</td><td>${pzTxt(p)}</td></tr>`).join('')||'<tr><td colspan="8" class="muted">Nenhum procedimento com esses filtros.</td></tr>';
+ $('bMais').style.display=f.length>lim?'':'none'}
+
+function equipes(){const m=cfg.meta||{};$('mQtd').value=m.qtd||10;$('mPct').value=m.pct??50;$('mIni').value=m.ini||'';$('mFim').value=m.fim||'';$('teams').innerHTML=EQ.map(n=>{const t=team(n);return`<div class="team" style="border-color:${COR[n]}"><h3>Gabinete ${n} · ${esc(t.chefia)}</h3><p class="muted" style="margin:.2em 0 10px">${esc(t.perfil)}</p>
+ <div class="row"><label>Delegado responsável<input data-t="${n}" data-k="delegado" value="${esc(t.delegado||'')}"></label><label>OIP de referência cartorária<input data-t="${n}" data-k="cart" value="${esc(t.cart||'')}"></label></div>
+ <label>OIPs investigadores<input data-t="${n}" data-k="oips" value="${esc(t.oips||'')}"></label>
+ <div class="row"><label>Capacidade (0,1 a 1,5)<input data-t="${n}" data-k="peso" type="number" step="0.1" min="0.1" max="1.5" value="${esc(t.peso)}"></label><div><span style="font-weight:600;font-size:14px">Recebe</span><div class="bar" style="margin:6px 0 0">${CATS.map(k=>`<label class="chk" style="margin:0"><input type="checkbox" data-t="${n}" data-k="cls" value="${k}" ${t.cls.includes(k)?'checked':''}>${k.replace('PSRA-','PSRA ')}</label>`).join('')}</div></div></div></div>`}).join('')}
+
+function render(){opts();painel();acervo();equipes();updSug();
+ $('nums').innerHTML=procs.slice(0,3000).map(p=>`<option value="${esc(p.numero)}">`).join('');
+ $('fens').innerHTML=[...new Set(procs.map(p=>p.fenomeno).filter(Boolean))].map(f=>`<option value="${esc(f)}">`).join('')}
+
+function rota(){const h=(location.hash||'#painel').slice(1);const v=['painel','distribuir','acervo','equipes','importar'].includes(h)?h:'painel';
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+v))}
+window.addEventListener('hashchange',rota);rota();
+
+async function salvarNovo(e){e.preventDefault();if(!db||!canW)return toast('Faça login para gravar no banco.');const f=form();if(!f.numero)return;
+ const id=key(f.numero);if(procs.find(p=>p.id===id))return toast('Esse número já está cadastrado.');
+ const eq=+$('nEq').value,s=lastSug||sugerir(f);
+ const doc={numero:f.numero,tipo:f.tipo,entrada:f.entrada,prazo:f.prazo,natureza:f.natureza,prejuizo:f.prejuizo,classe:f.classe,urgente:f.urgente,origem:f.origem,grupo:f.grupo,fenomeno:f.fen,conexo:f.conexo,obs:f.obs,
+  equipe:eq,sugerida:s.eq,motivo:eq===s.eq?s.mot:'Definida pela autoridade (sugestão: Equipe '+s.eq+')',status:$('nJud').checked?JUD:'Em andamento',dil:$('nJud').checked?[{data:$('nJudD').value||hoje(),dias:'',obs:''}]:[],criado:new Date().toISOString(),mov:hoje(),por:me||'',
+  hist:$('nJud').checked?[{d:hoje(),t:`Distribuído à Equipe ${eq}`},{d:$('nJudD').value||hoje(),t:'Prazo solicitado ao Judiciário, aguardando retorno'}]:[{d:hoje(),t:`Distribuído à Equipe ${eq}`+(eq!==s.eq?` (sugestão era Equipe ${s.eq})`:'')}]};
+ $('bSalvar').disabled=true;
+ try{await db.collection('procs').doc(id).set(doc);toast(`${f.numero} distribuído à Equipe ${eq}.`);limpar()}
+ catch(err){toast(err&&err.code==='permission-denied'?'Você não tem permissão para gravar.':'Não foi possível salvar. Tente de novo.')}
+ $('bSalvar').disabled=!canW}
+function limpar(){$('fNovo').reset();$('nEnt').value=hoje();eqTouched=false;updSug()}
+
+function abrir(id){const p=procs.find(x=>x.id===id);if(!p)return;cur=p;
+ $('dTit').textContent=p.numero;$('pConc').style.display='none';$('pConv').style.display='none';$('pCota').style.display='none';$('pJud').style.display='none';$('pRet').style.display='none';
+ $('dBJud').style.display=ativo(p)&&p.status!==JUD?'':'none';$('dBRet').style.display=p.status===JUD?'':'none';
+ const ds=Array.isArray(p.dil)?p.dil:[];$('dBCota').style.display=CONCL.has(p.status)&&p.status!=='Arquivado / baixado'?'':'none';
+ $('dBConc').textContent=p.status==='Retornou com cota'?'Registrar novo relatório':'Registrar conclusão';
+ const cs=Array.isArray(p.cotas)?p.cotas:[];$('dCotas').innerHTML=(ds.length?'<h3>Prazos solicitados ao Judiciário</h3><ul class="hist">'+ds.map((d,i)=>`<li>${i+1}ª solicitação em ${fmtD(d.data)}${d.dias?' ('+esc(d.dias)+' dias)':''}${d.obs?' — '+esc(d.obs):''}${d.retorno?`: retornou em ${fmtD(d.retorno)}, ${esc(d.resultado||'')}${d.prazo?', novo prazo '+fmtD(d.prazo):''}`:': <b>aguardando retorno</b>'}</li>`).join('')+'</ul>':'')+(cs.length?'<h3>Cotas do MP</h3><ul class="hist">'+cs.map((c,i)=>`<li>Cota ${i+1}: retorno em ${fmtD(c.data)}, prazo ${fmtD(c.prazo)||'—'}${c.cumprida?', cumprida e relatado em '+fmtD(c.cumprida):', <b>em cumprimento</b>'}${c.desc?' — '+esc(c.desc):''}</li>`).join('')+'</ul>':'');$('dBConv').style.display=p.tipo==='IP'||p.status==='Convertido em IP'?'none':'';$('dBConc').style.display=CONCL.has(p.status)||p.status==='Convertido em IP'?'none':'';
+ $('dSub').textContent=[p.tipo,p.origemNum?'Originado de '+p.origemTipo+' '+p.origemNum:'',p.convIP?'Convertido no IP '+p.convIP+' em '+fmtD(p.convData):'',p.concl?(p.conclForma||'Concluído')+' em '+fmtD(p.concl):'',p.status==='Retornou com cota'?'Retornou com cota do MP':'',p.natureza,p.prejuizo?'R$ '+p.prejuizo:'',p.fenomeno?'Fenômeno: '+p.fenomeno:'',p.conexo?'Conexo a '+p.conexo:'',p.grupo?'PSRA grupo '+p.grupo:''].filter(Boolean).join(' · ');
+ $('dSt').value=p.status;$('dEq').value=p.equipe;$('dCls').value=p.classe;$('dPrz').value=p.prazo||'';$('dGrp').value=p.grupo||'';$('dTipo').value=p.tipo||'IP';$('dEnt').value=p.entrada||'';$('dNat').value=p.natureza||'';$('dVal').value=p.prejuizo||'';$('dFen').value=p.fenomeno||'';$('dCon').value=p.conexo||'';$('dUrg').checked=!!p.urgente;$('dObs').value=p.obs||'';$('dMot').value='';
+ const h=Array.isArray(p.hist)?p.hist:[];$('dHist').innerHTML=h.slice().reverse().map(x=>`<li>${fmtD(x.d)} — ${esc(x.t)}</li>`).join('')||'<li>Sem registros.</li>';
+ $('dlg').classList.add('on');dSug()}
+function dSug(){if(!cur)return;const p=cur,box=$('dSug');const eqAtual=+$('dEq').value;let html='';
+ const con=$('dCon').value.trim();if(con){const q=procs.find(x=>x.id===key(con));
+  if(!q)html=`<p class="muted">O procedimento ${esc(con)} não está cadastrado. Confira o número.</p>`;
+  else if(q.id===p.id)html='<p class="muted">Um procedimento não pode ser conexo a ele mesmo.</p>';
+  else if(q.equipe!==eqAtual)html=`<div class="team" style="border-color:${COR[q.equipe]}"><b>Conexo ao ${esc(q.numero)}, que está com a Equipe ${q.equipe}.</b><br>Pela regra de conexão, este procedimento deve ir para a mesma equipe.<div class="bar"><button type="button" data-mv="${q.equipe}" data-mot="Conexão com ${esc(q.numero)}">Mover para a Equipe ${q.equipe}</button></div></div>`;
+  else html=`<p class="muted">Conexo ao ${esc(q.numero)}, já na mesma equipe (Equipe ${q.equipe}).</p>`}
+ if(!html&&ativo(p)){const salvo=procs;procs=procs.filter(x=>x.id!==p.id);let s;try{s=sugerir({classe:$('dCls').value,grupo:$('dGrp').value})}finally{procs=salvo}
+  if(s.eq!==eqAtual)html=`<p class="muted">Pela classificação atual, a sugestão seria a Equipe ${s.eq}. <button type="button" class="ghost" style="min-height:36px;padding:4px 12px;font-size:14px" data-mv="${s.eq}" data-mot="Redistribuição pela classificação (${esc($('dCls').value)}${$('dGrp').value?' grupo '+esc($('dGrp').value):''})">Usar Equipe ${s.eq}</button></p>`}
+ box.innerHTML=html}
+async function gravar(mudMov){if(!cur||!db)return;const p=cur,eq=+$('dEq').value,st=$('dSt').value,cl=$('dCls').value;
+ const h=(Array.isArray(p.hist)?p.hist:[]).slice(-40);const up={};
+ if(eq!==p.equipe){if(!$('dMot').value.trim())return toast('Informe o motivo da redistribuição.');up.equipe=eq;h.push({d:hoje(),t:`Redistribuído da Equipe ${p.equipe} para a Equipe ${eq}: ${$('dMot').value.trim()}`})}
+ if(st!==p.status){up.status=st;h.push({d:hoje(),t:'Status: '+st});if(CONCL.has(st)&&!p.concl){up.concl=hoje();up.conclForma=st==='Arquivado / baixado'?'Arquivado / baixado':'Relatado';up.nRel=1}}
+ if($('dGrp').value!==(p.grupo||'')){up.grupo=$('dGrp').value;h.push({d:hoje(),t:'Grupo PSRA: '+($('dGrp').value||'—')})}
+ if(cl!==p.classe){up.classe=cl;h.push({d:hoje(),t:'Classe alterada para '+cl})}
+ const campos=[['tipo','dTipo','Tipo'],['entrada','dEnt','Entrada'],['natureza','dNat','Natureza'],['prejuizo','dVal','Prejuízo'],['fenomeno','dFen','Fenômeno']];const mud=[];
+ for(const [f,i,n] of campos){const v=$(i).value.trim();if(v!==(p[f]||'')){up[f]=v;mud.push(n)}}
+ if(mud.length)h.push({d:hoje(),t:'Dados alterados: '+mud.join(', ')});
+ const con=$('dCon').value.trim();if(con!==(p.conexo||'')){if(con&&key(con)===p.id)return toast('Um procedimento não pode ser conexo a ele mesmo.');up.conexo=con;h.push({d:hoje(),t:con?'Conexão registrada com '+con:'Conexão removida'})}
+ if($('dPrz').value!==(p.prazo||'')){up.prazo=$('dPrz').value;h.push({d:hoje(),t:p.prazo?`Prazo alterado de ${fmtD(p.prazo)} para ${fmtD($('dPrz').value)||'—'}`:`Prazo definido: ${fmtD($('dPrz').value)}`})}
+ if($('dUrg').checked!==!!p.urgente)up.urgente=$('dUrg').checked;
+ if($('dObs').value!==(p.obs||''))up.obs=$('dObs').value;
+ if(mudMov)h.push({d:hoje(),t:'Movimentação registrada'});
+ if(!Object.keys(up).length&&!mudMov)return $('dlg').classList.remove('on');
+ up.hist=h;up.mov=hoje();
+ try{await db.collection('procs').doc(p.id).update(up);toast('Salvo.');$('dlg').classList.remove('on')}catch(e){toast('Não foi possível salvar.')}}
+
+async function concluir(){if(!cur||!db)return;const p=cur,forma=$('cForma').value,dt=$('cData').value||hoje();
+ const st=forma==='Arquivado / baixado'?'Arquivado / baixado':'Relatado / remetido';const h=(Array.isArray(p.hist)?p.hist:[]).slice(-40);
+ const up={status:st,mov:hoje()};
+ if(p.status==='Retornou com cota'){const cs=(Array.isArray(p.cotas)?p.cotas:[]).map(c=>({...c}));if(cs.length)cs[cs.length-1].cumprida=dt;up.cotas=cs;up.nRel=(p.nRel||1)+1;up.ultRel=dt;h.push({d:dt,t:`Novo relatório após cota (${forma})`})}
+ else{up.concl=dt;up.conclForma=forma;up.nRel=1;up.ultRel=dt;h.push({d:dt,t:'Concluído: '+forma})}
+ up.hist=h;
+ try{await db.collection('procs').doc(p.id).update(up);toast(p.numero+' concluído.');$('dlg').classList.remove('on')}catch(e){toast('Não foi possível salvar.')}}
+async function cota(){if(!cur||!db)return;const p=cur,dt=$('qData').value||hoje(),pz=$('qPrz').value;
+ const cs=(Array.isArray(p.cotas)?p.cotas:[]).map(c=>({...c}));cs.push({data:dt,prazo:pz,desc:$('qDesc').value.trim()});
+ const h=(Array.isArray(p.hist)?p.hist:[]).slice(-40);h.push({d:dt,t:`Retornou com cota do MP (cota ${cs.length})`+(pz?`, prazo ${fmtD(pz)}`:'')});
+ try{await db.collection('procs').doc(p.id).update({status:'Retornou com cota',cotas:cs,prazo:pz,mov:hoje(),hist:h});toast(p.numero+' retornou com cota.');$('dlg').classList.remove('on')}catch(e){toast('Não foi possível salvar.')}}
+async function solicitar(){if(!cur||!db)return;const p=cur,dt=$('jData').value||hoje();const ds=(Array.isArray(p.dil)?p.dil:[]).map(d=>({...d}));ds.push({data:dt,dias:$('jDias').value.trim(),obs:$('jObs').value.trim()});
+ const h=(Array.isArray(p.hist)?p.hist:[]).slice(-40);h.push({d:dt,t:'Prazo solicitado ao Judiciário'+($('jDias').value?` (${$('jDias').value} dias)`:'')+($('jObs').value.trim()?' — '+$('jObs').value.trim():'')});
+ try{await db.collection('procs').doc(p.id).update({status:JUD,dil:ds,mov:hoje(),hist:h});toast(p.numero+': aguardando retorno do Judiciário.');$('dlg').classList.remove('on')}catch(e){toast('Não foi possível salvar.')}}
+async function retornoJud(){if(!cur||!db)return;const p=cur,dt=$('tData').value||hoje(),res=$('tRes').value,pz=$('tPrz').value;
+ const ds=(Array.isArray(p.dil)?p.dil:[]).map(d=>({...d}));if(ds.length)Object.assign(ds[ds.length-1],{retorno:dt,resultado:res,prazo:pz});
+ const h=(Array.isArray(p.hist)?p.hist:[]).slice(-40);h.push({d:dt,t:`Retornou do Judiciário: ${res}`+(pz?`, novo prazo ${fmtD(pz)}`:'')});
+ const up={status:'Em andamento',dil:ds,mov:hoje(),hist:h};if(pz)up.prazo=pz;
+ try{await db.collection('procs').doc(p.id).update(up);toast(p.numero+': retorno registrado.');$('dlg').classList.remove('on')}catch(e){toast('Não foi possível salvar.')}}
+async function converter(){if(!cur||!db)return;const p=cur,num=$('vNum').value.trim();if(!num)return toast('Informe o número do IP.');
+ const id=key(num);if(procs.find(x=>x.id===id))return toast('Esse número de IP já está cadastrado.');const dt=$('vData').value||hoje();
+ const ip={numero:num,tipo:'IP',entrada:dt,prazo:$('vPrz').value,natureza:p.natureza||'',prejuizo:p.prejuizo||'',classe:p.classe,grupo:p.grupo||'',urgente:!!p.urgente,origem:p.origem||'',fenomeno:p.fenomeno||'',conexo:p.conexo||'',obs:'',
+  equipe:p.equipe,sugerida:p.equipe,motivo:`Instaurado a partir de ${p.tipo} ${p.numero}`,status:'Em andamento',criado:new Date().toISOString(),mov:hoje(),por:me||'',origemTipo:p.tipo,origemNum:p.numero,
+  hist:[{d:dt,t:`IP instaurado a partir de ${p.tipo} ${p.numero}, na Equipe ${p.equipe}`}]};
+ const h=(Array.isArray(p.hist)?p.hist:[]).slice(-40);h.push({d:dt,t:'Convertido no IP '+num});
+ $('vOk').disabled=true;
+ try{await db.collection('procs').doc(id).set(ip);await db.collection('procs').doc(p.id).update({status:'Convertido em IP',convIP:num,convData:dt,mov:hoje(),hist:h});toast(`${p.numero} convertido no IP ${num}.`);$('dlg').classList.remove('on')}
+ catch(e){toast('Não foi possível concluir a conversão. Confira o acervo.')}$('vOk').disabled=false}
+function parseImp(){const ls=$('iTxt').value.split(/\r?\n/).map(l=>l.split(/\t|;/).map(c=>c.trim())).filter(c=>c[0]);
+ if(ls.length&&/n[úu]mero/i.test(ls[0][0]))ls.shift();
+ const vistos=new Set(procs.map(p=>p.id)),extra=[];imp=[];let dup=0;
+ for(const c of ls){const id=key(c[0]);if(vistos.has(id)){dup++;continue}vistos.add(id);
+  const cl=CLS.includes((c[3]||'').toUpperCase())?c[3].toUpperCase():'A';const g=GR.includes((c[5]||'').toUpperCase().slice(0,1))?(c[5]||'').toUpperCase().slice(0,1):'';let eq=parseInt(c[2]);
+  if(!(eq>=1&&eq<=6)){eq=sugerir({classe:cl,grupo:g},extra).eq}extra.push([eq,cl,cat({classe:cl,grupo:g})]);
+  const pr=(c[6]||'').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);const przI=pr?`${pr[3]}-${pr[2].padStart(2,'0')}-${pr[1].padStart(2,'0')}`:(/^\d{4}-\d{2}-\d{2}$/.test(c[6]||'')?c[6]:'');
+  imp.push({id,numero:c[0],prazo:przI,tipo:c[1]||'IP',equipe:eq,classe:cl,natureza:c[4]||'',grupo:g,origem:cl==='PSRA'?'Acervo (PSRA)':'Nova demanda'})}
+ $('iTab').innerHTML=imp.length?`<thead><tr><th>Número</th><th>Tipo</th><th>Equipe</th><th>Classe</th><th>Natureza</th><th>PSRA</th><th>Prazo</th></tr></thead><tbody>${imp.slice(0,300).map(p=>`<tr><td>${esc(p.numero)}</td><td>${esc(p.tipo)}</td><td>${chip(p.equipe)}</td><td>${p.classe}</td><td>${esc(p.natureza)}</td><td>${esc(p.grupo)}</td><td>${fmtD(p.prazo)}</td></tr>`).join('')}</tbody>`:'';
+ $('iMsg').textContent=`${imp.length} novo(s)`+(dup?`, ${dup} já cadastrado(s) ignorado(s)`:'')+(imp.length>300?' · prévia mostra 300':'');$('bImp').disabled=!imp.length||!db||!canW}
+async function importar(){if(!db||!imp.length)return;$('bImp').disabled=true;$('bPrev').disabled=true;let ok=0,fail=0;
+ for(const p of imp){const{id,...d}=p;try{await db.collection('procs').doc(id).set({...d,entrada:'',prejuizo:'',urgente:false,fenomeno:'',conexo:'',obs:'',status:'Em andamento',criado:new Date().toISOString(),mov:hoje(),por:me||'',hist:[{d:hoje(),t:`Importado do acervo para a Equipe ${p.equipe}`}]});ok++}
+  catch(e){fail++;if(e&&(e.code==='resource-exhausted'||e.code==='permission-denied'))break}
+  if(ok%10===0)$('iMsg').textContent=`Importando… ${ok} de ${imp.length}`}
+ $('iMsg').textContent=`${ok} importado(s)`+(fail?`, ${fail} com erro`:'');imp=[];$('iTab').innerHTML='';$('iTxt').value='';$('bPrev').disabled=false}
+
+async function salvarEquipes(){if(!db)return;const t={};
+ document.querySelectorAll('#teams [data-t]').forEach(i=>{const n=i.dataset.t,k=i.dataset.k;t[n]=t[n]||{cls:[]};if(k==='cls'){if(i.checked)t[n].cls.push(i.value);return}t[n][k]=k==='peso'?Math.min(1.5,Math.max(0.1,parseFloat(i.value)||1)):i.value.trim()});
+ const meta={qtd:Math.max(1,parseInt($('mQtd').value)||10),pct:Math.min(100,Math.max(0,parseInt($('mPct').value)||0)),ini:$('mIni').value,fim:$('mFim').value};
+ try{await db.doc('config/equipes').set({t,meta});toast('Equipes salvas.')}catch(e){toast('Sem permissão para alterar as equipes.')}}
+
+function carregaXLSX(){return window.XLSX?Promise.resolve():new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
+function sitPz(p){if(!ativo(p))return'Encerrado';if(p.status===JUD)return'Aguardando Judiciário';if(!p.prazo)return'Sem prazo';const n=dias(p.prazo);return n<0?'Em atraso':n<=7?'Vence em 7 dias':'No prazo'}
+async function planilha(){const btn=$('bXls');btn.disabled=true;
+ try{
+  await carregaXLSX();const X=window.XLSX;const wb=X.utils.book_new();
+  const H=['Número','Tipo','Equipe','Classe','Grupo PSRA','Natureza','Fenômeno / série','Conexo a','Prejuízo (R$)','Entrada','Prazo final','Situação do prazo','Dias p/ prazo','Status','Conclusão','Prazo solicitado ao Judiciário','Cotas do MP','Urgente','Última movimentação','Observações'];
+  const linha=p=>{const u=Array.isArray(p.hist)&&p.hist.length?p.hist[p.hist.length-1]:null;const cs=Array.isArray(p.cotas)?p.cotas:[];
+   return[p.numero,p.tipo,p.equipe,p.classe,p.grupo||'',p.natureza||'',p.fenomeno||'',p.conexo||'',p.prejuizo||'',fmtD(p.entrada),fmtD(p.prazo),sitPz(p),p.prazo&&ativo(p)&&p.status!==JUD?dias(p.prazo):'',p.status+(p.convIP?' (IP '+p.convIP+')':''),p.concl?(p.conclForma||'Concluído')+' em '+fmtD(p.concl):'',(()=>{const d=ultDil(p);return d?`Solicitado em ${fmtD(d.data)}${d.dias?' ('+d.dias+' dias)':''}`+(d.retorno?`; retorno ${fmtD(d.retorno)}, ${d.resultado||''}`:'; aguardando retorno'):''})(),cs.length?cs.length+' cota(s)'+(cs.some(c=>!c.cumprida)?', 1 em cumprimento':''):'',p.urgente?'Sim':'',u?fmtD(u.d)+' — '+u.t:'',p.obs||'']};
+  const ord=[...procs].sort((a,b)=>a.equipe-b.equipe||(a.prazo||'9').localeCompare(b.prazo||'9'));
+  const larg=[16,10,8,8,11,26,28,15,14,12,12,16,12,20,28,30,18,9,46,24].map(w=>({wch:w}));
+  const fl=(rows,tit)=>{const ws=X.utils.aoa_to_sheet([[tit],['Gerado em '+fmtD(hoje())],[],H,...rows.map(linha)]);ws['!cols']=larg;ws['!autofilter']={ref:'A4:T'+Math.max(5,4+rows.length)};return ws};
+  const RH=['Equipe','Chefia','Delegado','OIP cartorário','Total','Ativos','Classe A','Classe B','Classe C','PSRA','PSRA grupo A','PSRA grupo B','PSRA grupo C','PSRA grupo D','PSRA grupo E','Em atraso','Vence em 7 dias','Aguardando Judiciário','Concluídos'];
+  const res=EQ.map(n=>{const t=team(n),l=procs.filter(p=>p.equipe==n),cnt=f=>l.filter(f).length;
+   return[n,t.chefia,t.delegado||'',t.cart||'',l.length,cnt(ativo),...['A','B','C','PSRA'].map(c=>cnt(p=>p.classe===c)),...GR.map(g=>cnt(p=>p.classe==='PSRA'&&p.grupo===g)),cnt(p=>sitPz(p)==='Em atraso'),cnt(p=>sitPz(p)==='Vence em 7 dias'),cnt(p=>sitPz(p)==='Aguardando Judiciário'),cnt(p=>!!p.concl)]});
+  const tot=['Total','','','',...RH.slice(4).map((_,i)=>res.reduce((s,r)=>s+r[i+4],0))];
+  const wr=X.utils.aoa_to_sheet([['Distribuição por equipe — DDF (HOMOLOGAÇÃO)'],['Gerado em '+fmtD(hoje())],[],RH,...res,tot]);wr['!cols']=[10,10,24,30,...Array(15).fill(11)].map(w=>({wch:w}));
+  X.utils.book_append_sheet(wb,wr,'Resumo');X.utils.book_append_sheet(wb,fl(ord,'Todos os procedimentos — DDF (HOMOLOGAÇÃO)'),'Todos');
+  for(const n of EQ){const t=team(n);X.utils.book_append_sheet(wb,fl(ord.filter(p=>p.equipe==n),`${n} · ${nomeG(n)} — ${t.perfil}`),(n+' '+nomeG(n)).replace(/[\\/?*\[\]:]/g,'').slice(0,30))}
+  X.writeFile(wb, `HOMOLOG_Distribuicao_DDF_${hoje()}.xlsx`);
+  toast('Planilha baixada.')}
+ catch(e){toast('Não foi possível gerar a planilha.')}
+ finally{btn.disabled=false}}
+
+function csv(){const f=filtrados(),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const t=['Número;Tipo;Classe;Equipe;Status;Natureza;Entrada;Prazo final;Última movimentação;Fenômeno;Urgente'].concat(f.map(p=>[p.numero,p.tipo,p.classe,p.equipe,p.status,p.natureza,fmtD(p.entrada),fmtD(p.prazo),fmtD(p.mov),p.fenomeno,p.urgente?'Sim':''].map(q).join(';'))).join('\n');
+ navigator.clipboard.writeText(t).then(()=>toast(`${f.length} linha(s) copiadas. Cole no Excel.`),()=>toast('Não foi possível copiar.'))}
+
+$('fNovo').addEventListener('submit',salvarNovo);$('bLimpar').addEventListener('click',limpar);
+$('fNovo').addEventListener('input',e=>{if(e.target.id==='nEq')eqTouched=true;else updSug()});
+$('fNovo').addEventListener('change',e=>{if(e.target.id==='nEq')eqTouched=true;else updSug()});
+['fBusca','fEq','fCls','fSt','fPz'].forEach(i=>$(i).addEventListener('input',()=>{lim=200;acervo()}));
+$('bMais').addEventListener('click',()=>{lim+=200;acervo()});
+document.addEventListener('click',e=>{if(e.target.classList.contains('pz')){$('nPrz').value=addD($('nEnt').value,+e.target.dataset.d);return}if(e.target.id==='bAlt'){$('nEq').value=e.target.dataset.eq;eqTouched=true;toast('Equipe '+e.target.dataset.eq+' selecionada.');return}const tr=e.target.closest('tr[data-id]');if(tr)abrir(tr.dataset.id)});
+$('dClose').addEventListener('click',()=>$('dlg').classList.remove('on'));
+$('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('dlg').classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('dlg').classList.remove('on')});
+$('dSave').addEventListener('click',()=>gravar(false));
+['dCon','dCls','dGrp','dEq'].forEach(i=>$(i).addEventListener('input',dSug));
+$('dlg').addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(!b)return;$('dEq').value=b.dataset.mv;$('dMot').value=b.dataset.mot;dSug();toast('Equipe '+b.dataset.mv+' selecionada. Toque em Salvar para confirmar.')});$('dMov').addEventListener('click',()=>gravar(true));
+let delArm=false;$('dDel').addEventListener('click',async()=>{if(!cur||!db)return;if(!delArm){delArm=true;$('dDel').textContent='Confirmar exclusão';setTimeout(()=>{delArm=false;$('dDel').textContent='Excluir'},4000);return}
+ delArm=false;$('dDel').textContent='Excluir';try{await db.collection('procs').doc(cur.id).delete();toast('Excluído.');$('dlg').classList.remove('on')}catch(e){toast('Não foi possível excluir.')}});
+$('cForma').innerHTML=FORMAS.map(f=>`<option>${f}</option>`).join('');
+$('dBConc').addEventListener('click',()=>{$('pConv').style.display='none';$('pCota').style.display='none';$('pConc').style.display='';$('cData').value=hoje()});
+$('dBConv').addEventListener('click',()=>{$('pConc').style.display='none';$('pCota').style.display='none';$('pConv').style.display='';$('vNum').value='';$('vData').value=hoje();$('vPrz').value=addD(hoje(),30)});
+$('cNo').addEventListener('click',()=>$('pConc').style.display='none');$('vNo').addEventListener('click',()=>$('pConv').style.display='none');
+$('cOk').addEventListener('click',concluir);
+$('dBCota').addEventListener('click',()=>{$('pConc').style.display='none';$('pConv').style.display='none';$('pCota').style.display='';$('qData').value=hoje();$('qPrz').value=addD(hoje(),30);$('qDesc').value=''});
+$('qNo').addEventListener('click',()=>$('pCota').style.display='none');
+const fechaPain=()=>['pConc','pConv','pCota','pJud','pRet'].forEach(i=>$(i).style.display='none');
+$('dBJud').addEventListener('click',()=>{fechaPain();$('pJud').style.display='';$('jData').value=hoje();$('jDias').value='';$('jObs').value=''});
+$('dBRet').addEventListener('click',()=>{fechaPain();$('pRet').style.display='';$('tData').value=hoje();const d=cur&&ultDil(cur);$('tPrz').value=d&&+d.dias?addD(hoje(),+d.dias):''});
+$('jNo').addEventListener('click',fechaPain);$('tNo').addEventListener('click',fechaPain);$('jOk').addEventListener('click',solicitar);$('tOk').addEventListener('click',retornoJud);$('qOk').addEventListener('click',cota);$('vOk').addEventListener('click',converter);
+$('bPrev').addEventListener('click',parseImp);$('bImp').addEventListener('click',importar);
+$('bTeams').addEventListener('click',salvarEquipes);$('bCsv').addEventListener('click',csv);$('bXls').addEventListener('click',planilha);
+$('nEnt').value=hoje();render();
+
+// =========================================================================
+// CONFIGURAÇÃO DO FIREBASE (HOMOLOGAÇÃO)
+// =========================================================================
+const firebaseConfig = {
+  apiKey: "AIzaSyCXyeOvq4UYy9TnBGa2Eh20pP3KiINm-54",
+  authDomain: "homolog-distribuicao-ddf.firebaseapp.com",
+  projectId: "homolog-distribuicao-ddf",
+  storageBucket: "homolog-distribuicao-ddf.firebasestorage.app",
+  messagingSenderId: "700723654318",
+  appId: "1:700723654318:web:97c8701eea2d05a3c0873f",
+  measurementId: "G-0EPB1FN2T6"
+};
+
+firebase.initializeApp(firebaseConfig);
+db = firebase.firestore();
+auth = firebase.auth();
+
+// Login com E-mail e Senha
+$('loginForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const em = $('loginEmail').value.trim();
+  const pw = $('loginPass').value;
+  auth.signInWithEmailAndPassword(em, pw).catch(err => {
+    const msg = (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found')
+      ? 'E-mail ou senha incorretos.'
+      : 'Erro ao entrar: ' + err.message;
+    toast(msg);
+  });
+});
+
+// Redefinir / criar senha por e-mail
+$('btnReset').addEventListener('click', () => {
+  const em = $('loginEmail').value.trim();
+  if (!em) return toast('Digite seu e-mail no campo ao lado e clique novamente.');
+  auth.sendPasswordResetEmail(em)
+    .then(() => toast('Link de redefinição enviado para ' + em))
+    .catch(err => toast('Erro: ' + err.message));
+});
+
+// Logout
+$('btnLogout').addEventListener('click', () => auth.signOut());
+
+// Monitora estado de autenticação
+auth.onAuthStateChanged(u => {
+  if (u) {
+    me = u.email;
+    canW = true;
+    $('loginForm').style.display = 'none';
+    $('loggedBox').style.display = 'flex';
+    $('userEmail').textContent = u.email;
+    $('bSalvar').disabled = false;
+    $('bTeams').disabled = false;
+    banner('');
+  } else {
+    me = null;
+    canW = false;
+    $('loginForm').style.display = 'flex';
+    $('loggedBox').style.display = 'none';
+    $('bSalvar').disabled = true;
+    $('bTeams').disabled = true;
+    banner('AMBIENTE DE HOMOLOGAÇÃO — Informe seu e-mail institucional e senha no topo da página.');
+  }
+});
+
+// Sincronização em tempo real dos procedimentos
+db.collection('procs').onSnapshot(s => {
+  procs = s.docs.map(d => ({ id: d.id, ...d.data() }));
+  if (canW) banner('');
+  render();
+  if (cur && $('dlg').classList.contains('on')) {
+    cur = procs.find(p => p.id === cur.id) || cur;
+  }
+}, e => {
+  if (auth.currentUser) {
+    banner('Sem permissão de leitura no Firestore. Verifique as Regras de Segurança.');
+  }
+});
+
+// Sincronização em tempo real das equipes
+db.doc('config/equipes').onSnapshot(s => {
+  cfg = s.exists ? s.data() : {};
+  render();
+}, () => {});
+}
+</script>
+</body>
+</html>
